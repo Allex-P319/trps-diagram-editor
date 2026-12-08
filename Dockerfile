@@ -7,9 +7,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app ./app
 COPY scripts ./scripts
-COPY data ./data
 COPY models ./models
-COPY templates ./templates
 
 RUN useradd -m -u 1001 editor && chown -R editor:editor /app
 USER editor
