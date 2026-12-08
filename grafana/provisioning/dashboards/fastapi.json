@@ -1,0 +1,54 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Запросов в секунду",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+      "targets": [
+        {"expr": "rate(http_requests_total[1m])", "refId": "A"}
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Задержка p95 (с)",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "targets": [
+        {"expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))", "refId": "A"}
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Ошибки HTTP",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+      "targets": [
+        {"expr": "sum(rate(http_requests_total{status=~\"4..|5..\"}[1m]))", "refId": "A"}
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Экспортов BPMN в минуту",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+      "targets": [
+        {"expr": "rate(bpmn_export_total[1m])", "refId": "A"}
+      ]
+    }
+  ],
+  "schemaVersion": 39,
+  "tags": [],
+  "templating": {"list": []},
+  "time": {"from": "now-15m", "to": "now"},
+  "timepicker": {},
+  "timezone": "",
+  "title": "FastAPI Monitoring",
+  "uid": "fastapi-monitoring",
+  "version": 1
+}
